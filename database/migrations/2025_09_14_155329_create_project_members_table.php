@@ -20,7 +20,7 @@ return new class extends Migration
         $table->timestamps();
 
         $table->foreign('id_project')->references('id')->on('projects')->onDelete('cascade');
-        $table->foreign('id_siswa')->references('id')->on('users')->onDelete('cascade');
+        $table->foreign('id_siswa')->references('id')->on('siswas')->onDelete('cascade');
     });
 }
 

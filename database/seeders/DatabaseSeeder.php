@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             KelasTableSeeder::class,
             KelasIndustriTableSeeder::class,
             UsersTableSeeder::class,
+            GurusTableSeeder::class,
             SiswasTableSeeder::class,
             BahansTableSeeder::class,
             ProduksTableSeeder::class,

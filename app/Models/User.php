@@ -2,49 +2,57 @@
 
 namespace App\Models;
 
-// ...
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable; // Import trait Authenticatable
 
-use Illuminate\Foundation\Auth\User as Authenticatable;
-
-class User extends Authenticatable
+class User extends Authenticatable // Extends the Authenticatable trait
 {
-    // ...
+    use HasFactory;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
+    protected $table = 'users';
+
     protected $fillable = [
         'username',
         'email',
         'password',
+        'phone',
+        'status',
         'id_role',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
-
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-        'password' => 'hashed',
-    ];
-    
-    // Tambahkan method ini untuk memberitahu Laravel bahwa kolom yang digunakan untuk login adalah 'username'
-    public function findForPassport($username)
+    public function role()
     {
-        return $this->where('username', $username)->first();
+        return $this->belongsTo(Role::class, 'id_role');
+    }
+
+    public function guru()
+    {
+        return $this->hasOne(Guru::class, 'id_user');
+    }
+
+    public function siswa()
+    {
+        return $this->hasOne(Siswa::class, 'id_user');
+    }
+
+    public function perusahaan()
+    {
+        return $this->hasOne(Perusahaan::class, 'id_user');
+    }
+
+    public function customer()
+    {
+        return $this->hasOne(Customer::class, 'id_user');
+    }
+
+    public function orangTua()
+    {
+        return $this->hasOne(OrangTua::class, 'id_user');
+    }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class, 'id_user');
     }
 }

@@ -37,6 +37,9 @@ class UsersTableSeeder extends Seeder
 
             // Customer
             ['username' => 'Customer Umum', 'email' => 'customer@gmail.com', 'password' => Hash::make('password'), 'id_role' => 9],
+
+            // Siswa 2
+            ['username' => 'Sari', 'email' => '20250002', 'password' => Hash::make('20250002'), 'id_role' => 6],
         ];
 
         foreach ($users as $user) {

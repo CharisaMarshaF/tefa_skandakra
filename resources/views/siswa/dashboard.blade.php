@@ -1,4 +1,3 @@
-
 @section('content')
 <div class="container">
     <h2>Selamat Datang di TEFA SMKN 2 KARANGANYAR, {{ $siswa->nama_lengkap }}!</h2>

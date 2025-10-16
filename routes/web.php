@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Siswa\DashboardController;
+use App\Http\Controllers\Guru\TeacherController;
+use App\Http\Controllers\Guru\DashboardController as DashboardTeacherController;
 
 Route::get('/', function () {
     return view('auth.login');
@@ -38,9 +40,20 @@ Route::middleware(['auth', 'role:3'])->group(function () {
 });
 
 Route::middleware(['auth', 'role:4'])->group(function () {
-    Route::get('/dashboard-guru', function () {
-        return "Halaman khusus Guru Pembimbing";
-    });
+    Route::get('/dashboard-guru', [DashboardTeacherController::class, 'index'])->name('dashboard.guru');
+    Route::get('kelola', [TeacherController::class, 'kelola'])->name('kelola');
+    Route::get('/teacher/projects/detail/{project:kode_project}', [TeacherController::class, 'showDetailProject'])->name('teacher.projects.detailProject');
+
+    Route::get('nilai', [TeacherController::class, 'nilai'])->name('nilai');
+    Route::get('prosesProduksi', [TeacherController::class, 'prosesProduksi'])->name('prosesProduksi');
+    Route::post('prosesProduksi/store', [TeacherController::class, 'storeProgress'])->name('prosesProduksi.store');
+    Route::get('project-tefa', [TeacherController::class, 'projectTefa'])->name('project-tefa');
+    Route::post('/teacher/projects/update-deadline', [TeacherController::class, 'updateDeadline'])->name('teacher.projects.updateDeadline');
+    Route::get('project/create', [TeacherController::class, 'create'])->name('project.create');
+    Route::post('teacher/project/store', [TeacherController::class, 'projectStore'])->name('teacher.projects.store');
+
+    Route::post('/teacher/grades/store', [TeacherController::class, 'storeGrade'])->name('teacher.grades.store');
+
 });
 
 Route::middleware(['auth', 'role:5'])->group(function () {

@@ -12,7 +12,7 @@ class ProjectMembersTableSeeder extends Seeder
         DB::table('project_members')->insert([
             [
                 'id_project'  => 1,
-                'id_siswa'    => 2,
+                'id_siswa'    => 1,
                 'role'        => 'Frontend Developer',
                 'assigned_at' => now(),
                 'created_at'  => now(),
@@ -20,20 +20,20 @@ class ProjectMembersTableSeeder extends Seeder
             ],
             [
                 'id_project'  => 1,
-                'id_siswa'    => 3,
+                'id_siswa'    => 2,
                 'role'        => 'Backend Developer',
                 'assigned_at' => now(),
                 'created_at'  => now(),
                 'updated_at'  => now(),
             ],
-            [
-                'id_project'  => 2,
-                'id_siswa'    => 4,
-                'role'        => 'Fullstack Developer',
-                'assigned_at' => now(),
-                'created_at'  => now(),
-                'updated_at'  => now(),
-            ],
+            // [
+            //     'id_project'  => 2,
+            //     'id_siswa'    => 3,
+            //     'role'        => 'Fullstack Developer',
+            //     'assigned_at' => now(),
+            //     'created_at'  => now(),
+            //     'updated_at'  => now(),
+            // ],
         ]);
     }
 }
